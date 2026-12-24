@@ -2,6 +2,7 @@ import { Geist, Geist_Mono, Prompt } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import SearchBox from "../components/SearchBox";
+import SiteLogo from "../components/SiteLogo";
  
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,8 +22,8 @@ const prompt = Prompt({
 });
  
 export const metadata = {
-  title: "14kmovie - ดูหนังออนไลน์ฟรี",
-  description: "เว็บดูหนังออนไลน์ฟรี 14kmovie ภาพชัด HD ไม่มีสะดุด",
+  title: "มีโชค24 - ดูหนังออนไลน์ฟรี",
+  description: "เว็บดูหนังออนไลน์ฟรี มีโชค24 ภาพชัด HD ไม่มีสะดุด",
 };
  
 export default function RootLayout({ children }) {
@@ -47,9 +48,7 @@ export default function RootLayout({ children }) {
               href="/"
               className="group flex items-center gap-3 shrink-0"
             >
-              <div className="relative bg-gradient-to-br from-yellow-400 to-yellow-600 text-black font-black px-3 py-1.5 rounded-lg text-xl tracking-tighter shadow-[0_0_18px_rgba(234,179,8,0.45)] transition-transform duration-200 group-hover:scale-105">
-                14k <span className="text-black/80">movie</span>
-              </div>
+              <SiteLogo />
               <span className="text-xs text-yellow-500/80 hidden sm:flex flex-col leading-tight font-medium">
                 <span>ดูหนังออนไลน์ฟรี</span>
                 <span className="text-gray-500">24 ชั่วโมง • ภาพชัด HD</span>
@@ -70,11 +69,9 @@ export default function RootLayout({ children }) {
         <footer className="mt-12 border-t border-yellow-500/10 bg-black/60">
           <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-black font-black px-2 py-1 rounded text-sm tracking-tighter">
-                14k <span className="text-black/80">movie</span>
-              </div>
+              <SiteLogo compact />
               <p className="text-xs text-gray-500">
-                © {year} 14kmovie — ดูหนังออนไลน์ฟรี
+                © {year} มีโชค24 — ดูหนังออนไลน์ฟรี
               </p>
             </div>
             <Link
