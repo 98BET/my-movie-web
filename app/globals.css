@@ -323,6 +323,52 @@ body {
   78%, 100% { transform: translateX(130%); }
 }
 
+.meechok-banners {
+  display: grid;
+  gap: 14px;
+}
+
+.meechok-banner {
+  border-radius: 0.85rem;
+}
+
+.meechok-banner-image {
+  width: 100%;
+  transform-origin: center center;
+  animation:
+    watch-ad-flash 0.64s steps(1, end) infinite,
+    meechok-banner-move 5.5s ease-in-out infinite alternate;
+  animation-delay: var(--watch-ad-delay), var(--watch-ad-delay);
+}
+
+.meechok-banner-bulb {
+  position: absolute;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #fff7cc;
+  box-shadow: 0 0 8px 3px #facc15, 0 0 18px 6px rgba(250, 204, 21, 0.75);
+  pointer-events: none;
+  animation: meechok-banner-bulb 0.7s ease-in-out infinite;
+  animation-delay: var(--watch-ad-delay);
+}
+
+.meechok-banner-bulb-tl { top: 8px; left: 8px; }
+.meechok-banner-bulb-tr { top: 8px; right: 8px; animation-delay: 0.18s; }
+.meechok-banner-bulb-bl { bottom: 8px; left: 8px; animation-delay: 0.32s; }
+.meechok-banner-bulb-br { bottom: 8px; right: 8px; animation-delay: 0.48s; }
+
+@keyframes meechok-banner-move {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+@keyframes meechok-banner-bulb {
+  0%, 100% { opacity: 0.2; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
 .watch-side-popup {
   position: fixed;
   top: 50%;
@@ -396,7 +442,9 @@ body {
   .watch-ad,
   .watch-ad-image,
   .watch-ad-shine,
-  .watch-ad-blink {
+  .watch-ad-blink,
+  .meechok-banner-image,
+  .meechok-banner-bulb {
     animation: none;
   }
 
@@ -410,7 +458,8 @@ body {
   }
 
   .watch-ad-shine,
-  .watch-ad-blink {
+  .watch-ad-blink,
+  .meechok-banner-bulb {
     display: none;
   }
 }

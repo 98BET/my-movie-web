@@ -1,9 +1,6 @@
 import prisma from "../../../lib/prisma";
 import VideoPlayer from "../../../components/VideoPlayer";
-import AdBanner from "../../../components/AdBanner";
-import LargeAdBanner from "../../../components/LargeAdBanner";
-import WatchPageAds from "../../../components/WatchPageAds";
-import WatchSidePopups from "../../../components/WatchSidePopups";
+import MeechokBanners from "../../../components/MeechokBanners";
 import MovieCard from "../../../components/MovieCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -98,18 +95,7 @@ export default async function MovieWatchPage({ params }: PageProps) {
     include: { category: true },
   });
 
-  // 3. ดึงข้อมูลโฆษณาแบนเนอร์
-  let ads = [];
-  try {
-    ads = await prisma.advertisement.findMany({
-      where: { isActive: true },
-      orderBy: { order: "asc" },
-    });
-  } catch (err) {
-    console.warn("⚠️ ยังไม่ได้สร้างตาราง Advertisement หรือไม่มีข้อมูลโฆษณา");
-  }
-
-  // 4. ดึงหนังที่เกี่ยวข้อง (หมวดหมู่เดียวกัน ยกเว้นเรื่องปัจจุบัน จำนวน 5 เรื่อง)
+  // 3. ดึงหนังที่เกี่ยวข้อง (หมวดหมู่เดียวกัน ยกเว้นเรื่องปัจจุบัน จำนวน 5 เรื่อง)
   let relatedMovies: Movie[] = [];
   try {
     relatedMovies = await prisma.movie.findMany({
@@ -137,17 +123,12 @@ export default async function MovieWatchPage({ params }: PageProps) {
         </Link>
 
         {/* ป้ายโฆษณา แสดงเฉพาะหน้าดูหนัง หลังกดเข้ามาดูเรื่องนี้ */}
-        <LargeAdBanner />
-        {ads.length > 0 && <AdBanner ads={ads} />}
-        <WatchPageAds placement="header" />
+        <MeechokBanners />
 
         {/* ตัวเล่นวิดีโอ */}
         <div className="rounded-2xl overflow-hidden shadow-2xl border border-neutral-800/80 bg-neutral-900">
           <VideoPlayer embedUrl={movie.embedUrl} title={movie.title} />
         </div>
-
-        <WatchPageAds placement="under" />
-        <WatchSidePopups />
 
         {/* รายละเอียดหนัง */}
         <div className="bg-neutral-900/90 p-6 md:p-8 rounded-2xl border border-neutral-800/80 space-y-4 shadow-xl backdrop-blur-sm">
