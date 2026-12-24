@@ -2,6 +2,7 @@ import prisma from "../../../lib/prisma";
 import VideoPlayer from "../../../components/VideoPlayer";
 import AdBanner from "../../../components/AdBanner";
 import LargeAdBanner from "../../../components/LargeAdBanner";
+import WatchPageAds from "../../../components/WatchPageAds";
 import MovieCard from "../../../components/MovieCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -125,7 +126,7 @@ export default async function MovieWatchPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-[#0b0b0d] text-gray-100 p-4 md:p-8">
-      <div className="max-w-5xl mx-auto space-y-6">
+      <div className="max-w-6xl mx-auto space-y-6">
         {/* ปุ่มย้อนกลับ */}
         <Link
           href="/"
@@ -137,11 +138,14 @@ export default async function MovieWatchPage({ params }: PageProps) {
         {/* ป้ายโฆษณา แสดงเฉพาะหน้าดูหนัง หลังกดเข้ามาดูเรื่องนี้ */}
         <LargeAdBanner />
         {ads.length > 0 && <AdBanner ads={ads} />}
+        <WatchPageAds placement="header" />
 
         {/* ตัวเล่นวิดีโอ */}
         <div className="rounded-2xl overflow-hidden shadow-2xl border border-neutral-800/80 bg-neutral-900">
           <VideoPlayer embedUrl={movie.embedUrl} title={movie.title} />
         </div>
+
+        <WatchPageAds placement="under" />
 
         {/* รายละเอียดหนัง */}
         <div className="bg-neutral-900/90 p-6 md:p-8 rounded-2xl border border-neutral-800/80 space-y-4 shadow-xl backdrop-blur-sm">
