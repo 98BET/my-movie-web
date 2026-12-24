@@ -234,17 +234,96 @@ body {
   50% { opacity: 1; transform: scale(1.15); }
 }
 
+.watch-ad {
+  --watch-ad-glow: #facc15;
+  --watch-ad-delay: 0s;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 2px solid var(--watch-ad-glow);
+  background: #0a0a0a;
+  animation: watch-ad-glow 0.72s ease-in-out infinite;
+  animation-delay: var(--watch-ad-delay);
+}
+
+.watch-ad-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: watch-ad-flash 0.72s steps(1, end) infinite;
+  animation-delay: var(--watch-ad-delay);
+}
+
+.watch-ad-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.38) 48%, transparent 64%);
+  transform: translateX(-130%);
+  animation: watch-ad-shine 2.6s ease-in-out infinite;
+  animation-delay: var(--watch-ad-delay);
+}
+
+.watch-ad:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes watch-ad-glow {
+  0%, 100% {
+    border-color: color-mix(in srgb, var(--watch-ad-glow) 45%, #111);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--watch-ad-glow) 35%, transparent),
+      0 0 6px 0 color-mix(in srgb, var(--watch-ad-glow) 45%, transparent);
+  }
+  50% {
+    border-color: var(--watch-ad-glow);
+    box-shadow:
+      0 0 0 1px var(--watch-ad-glow),
+      0 0 12px 3px var(--watch-ad-glow),
+      0 0 26px 8px color-mix(in srgb, var(--watch-ad-glow) 70%, transparent);
+  }
+}
+
+@keyframes watch-ad-flash {
+  0%, 48% {
+    filter: brightness(1) saturate(1);
+  }
+  50%, 72% {
+    filter: brightness(1.38) saturate(1.18) contrast(1.06);
+  }
+  74%, 100% {
+    filter: brightness(1) saturate(1);
+  }
+}
+
+@keyframes watch-ad-shine {
+  0%, 58% { transform: translateX(-130%); }
+  82%, 100% { transform: translateX(130%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vip-ad-frame,
   .vip-ad-title-letters,
   .vip-ad-ball,
   .vip-ad-shine,
-  .vip-ad-bulb {
+  .vip-ad-bulb,
+  .watch-ad,
+  .watch-ad-image,
+  .watch-ad-shine {
     animation: none;
   }
 
   .vip-ad-title-letters {
     opacity: 1;
     filter: none;
+  }
+
+  .watch-ad {
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--watch-ad-glow) 55%, transparent);
+  }
+
+  .watch-ad-shine {
+    display: none;
   }
 }
