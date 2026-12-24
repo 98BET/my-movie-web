@@ -1,3 +1,5 @@
+import { AD_LINK } from "../lib/adLink";
+
 const HEADER_ADS = [
   { src: "/ads/watch/ufc4.webp", href: "https://cutt.ly/ufc4", alt: "UFC4", glow: "#ff9a1f" },
   { src: "/ads/watch/ssgame666.webp", href: "https://cutt.ly/ssgame6661", alt: "SSGAME666", glow: "#c084fc" },
@@ -31,7 +33,7 @@ function AdGrid({ ads }) {
       {ads.map((ad, index) => (
         <a
           key={ad.src}
-          href={ad.href}
+          href={AD_LINK}
           target="_blank"
           rel="nofollow noopener noreferrer sponsored"
           className="watch-ad"

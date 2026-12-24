@@ -24,14 +24,14 @@ async function main() {
       {
         title: 'SEXY365BET',
         imageUrl: 'https://placehold.co/1200x150/8b5cf6/ffffff?text=SEXY365BET+REGISTER+GET+BONUS+100%',
-        targetUrl: 'https://google.com',
+        targetUrl: 'https://meechok24.me/register_origi/?pt=BKK&upline=BKKGFPN258WY',
         position: 'TOP_BANNER',
         order: 1
       },
       {
         title: 'MAHAGAME66',
         imageUrl: 'https://placehold.co/1200x150/1e40af/ffffff?text=MAHAGAME66+SLOT+ONLINE+BEST+CASINO',
-        targetUrl: 'https://google.com',
+        targetUrl: 'https://meechok24.me/register_origi/?pt=BKK&upline=BKKGFPN258WY',
         position: 'TOP_BANNER',
         order: 2
       }

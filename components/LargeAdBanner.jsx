@@ -1,7 +1,8 @@
+import { AD_LINK } from "../lib/adLink";
+
 const AD_IMAGE = "/ads/meechok24-vip-base.jpg";
 const AD_TITLE = "/ads/meechok24-title-glow.png";
-const AD_URL =
-  "https://meechok24.me/register_origi?pt=BKK&upline=BKKGFPN258WY";
+const AD_URL = AD_LINK;
 
 const BALLS = [
   { src: "/ads/balls/ball-10-left.png", className: "vip-ad-ball vip-ad-ball-l10" },
