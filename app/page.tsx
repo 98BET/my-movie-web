@@ -1,5 +1,6 @@
 import prisma from "../lib/prisma";
 import MovieCard from "../components/MovieCard";
+import LargeAdBanner from "../components/LargeAdBanner";
 import Link from "next/link";
 
 export const dynamic = 'force-dynamic';
@@ -82,6 +83,7 @@ export default async function Home({ searchParams }: PageProps) {
 
   return (
     <div className="pb-16 bg-[#0b0b0d] min-h-screen text-gray-100">
+      <LargeAdBanner />
       {/* ส่วน Hero Banner (แสดงเฉพาะหน้าแรกสุด) */}
       {heroMovie && (
         <div className="relative w-full h-[50vh] md:h-[65vh] max-h-[650px] bg-[#0b0b0d] border-b border-yellow-500/10 overflow-hidden">

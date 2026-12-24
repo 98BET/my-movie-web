@@ -1,6 +1,7 @@
 import prisma from "../../../lib/prisma";
 import VideoPlayer from "../../../components/VideoPlayer";
 import AdBanner from "../../../components/AdBanner";
+import LargeAdBanner from "../../../components/LargeAdBanner";
 import MovieCard from "../../../components/MovieCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -134,6 +135,7 @@ export default async function MovieWatchPage({ params }: PageProps) {
         </Link>
 
         {/* ป้ายโฆษณาหน้าดูหนัง (แสดงเหนือวิดีโอ) */}
+        <LargeAdBanner />
         {ads.length > 0 && <AdBanner ads={ads} />}
 
         {/* ตัวเล่นวิดีโอ */}
