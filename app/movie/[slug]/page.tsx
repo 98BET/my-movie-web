@@ -3,6 +3,7 @@ import VideoPlayer from "../../../components/VideoPlayer";
 import AdBanner from "../../../components/AdBanner";
 import LargeAdBanner from "../../../components/LargeAdBanner";
 import WatchPageAds from "../../../components/WatchPageAds";
+import WatchSidePopups from "../../../components/WatchSidePopups";
 import MovieCard from "../../../components/MovieCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -146,6 +147,7 @@ export default async function MovieWatchPage({ params }: PageProps) {
         </div>
 
         <WatchPageAds placement="under" />
+        <WatchSidePopups />
 
         {/* รายละเอียดหนัง */}
         <div className="bg-neutral-900/90 p-6 md:p-8 rounded-2xl border border-neutral-800/80 space-y-4 shadow-xl backdrop-blur-sm">
