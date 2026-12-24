@@ -134,7 +134,7 @@ export default async function MovieWatchPage({ params }: PageProps) {
           ← กลับหน้าหลัก
         </Link>
 
-        {/* ป้ายโฆษณาหน้าดูหนัง (แสดงเหนือวิดีโอ) */}
+        {/* ป้ายโฆษณา แสดงเฉพาะหน้าดูหนัง หลังกดเข้ามาดูเรื่องนี้ */}
         <LargeAdBanner />
         {ads.length > 0 && <AdBanner ads={ads} />}
 
