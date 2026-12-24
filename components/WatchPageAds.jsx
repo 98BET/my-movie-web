@@ -27,7 +27,7 @@ const UNDER_ADS = [
 
 function AdGrid({ ads }) {
   return (
-    <div className="watch-ads grid grid-cols-1 md:grid-cols-2 gap-3 p-1">
+    <div className="watch-ads grid grid-cols-1 md:grid-cols-2 gap-4 p-2">
       {ads.map((ad, index) => (
         <a
           key={ad.src}
@@ -48,6 +48,7 @@ function AdGrid({ ads }) {
             className="watch-ad-image"
           />
           <span className="watch-ad-shine" aria-hidden="true" />
+          <span className="watch-ad-blink" aria-hidden="true" />
         </a>
       ))}
     </div>

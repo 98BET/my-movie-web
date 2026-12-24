@@ -234,6 +234,10 @@ body {
   50% { opacity: 1; transform: scale(1.15); }
 }
 
+.watch-ads {
+  overflow: visible;
+}
+
 .watch-ad {
   --watch-ad-glow: #facc15;
   --watch-ad-delay: 0s;
@@ -243,7 +247,7 @@ body {
   border-radius: 0.5rem;
   border: 2px solid var(--watch-ad-glow);
   background: #0a0a0a;
-  animation: watch-ad-glow 0.72s ease-in-out infinite;
+  animation: watch-ad-glow 0.64s ease-in-out infinite;
   animation-delay: var(--watch-ad-delay);
 }
 
@@ -251,7 +255,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  animation: watch-ad-flash 0.72s steps(1, end) infinite;
+  animation: watch-ad-flash 0.64s steps(1, end) infinite;
   animation-delay: var(--watch-ad-delay);
 }
 
@@ -259,9 +263,20 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.38) 48%, transparent 64%);
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.55) 48%, transparent 68%);
   transform: translateX(-130%);
-  animation: watch-ad-shine 2.6s ease-in-out infinite;
+  animation: watch-ad-shine 2.2s ease-in-out infinite;
+  animation-delay: var(--watch-ad-delay);
+}
+
+.watch-ad-blink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: watch-ad-blink 0.64s steps(1, end) infinite;
   animation-delay: var(--watch-ad-delay);
 }
 
@@ -271,35 +286,41 @@ body {
 
 @keyframes watch-ad-glow {
   0%, 100% {
-    border-color: color-mix(in srgb, var(--watch-ad-glow) 45%, #111);
+    border-color: color-mix(in srgb, var(--watch-ad-glow) 40%, #111);
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--watch-ad-glow) 35%, transparent),
-      0 0 6px 0 color-mix(in srgb, var(--watch-ad-glow) 45%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--watch-ad-glow) 30%, transparent),
+      0 0 8px 1px color-mix(in srgb, var(--watch-ad-glow) 40%, transparent);
   }
   50% {
-    border-color: var(--watch-ad-glow);
+    border-color: #fff;
     box-shadow:
-      0 0 0 1px var(--watch-ad-glow),
-      0 0 12px 3px var(--watch-ad-glow),
-      0 0 26px 8px color-mix(in srgb, var(--watch-ad-glow) 70%, transparent);
+      0 0 0 2px var(--watch-ad-glow),
+      0 0 16px 4px var(--watch-ad-glow),
+      0 0 34px 12px color-mix(in srgb, var(--watch-ad-glow) 80%, transparent);
   }
 }
 
 @keyframes watch-ad-flash {
-  0%, 48% {
-    filter: brightness(1) saturate(1);
+  0%, 46% {
+    filter: brightness(0.78) saturate(0.92) contrast(1.02);
   }
-  50%, 72% {
-    filter: brightness(1.38) saturate(1.18) contrast(1.06);
+  50%, 70% {
+    filter: brightness(1.62) saturate(1.28) contrast(1.08);
   }
   74%, 100% {
-    filter: brightness(1) saturate(1);
+    filter: brightness(0.78) saturate(0.92) contrast(1.02);
   }
 }
 
+@keyframes watch-ad-blink {
+  0%, 48% { opacity: 0; }
+  50%, 62% { opacity: 0.28; }
+  66%, 100% { opacity: 0; }
+}
+
 @keyframes watch-ad-shine {
-  0%, 58% { transform: translateX(-130%); }
-  82%, 100% { transform: translateX(130%); }
+  0%, 52% { transform: translateX(-130%); }
+  78%, 100% { transform: translateX(130%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -310,7 +331,8 @@ body {
   .vip-ad-bulb,
   .watch-ad,
   .watch-ad-image,
-  .watch-ad-shine {
+  .watch-ad-shine,
+  .watch-ad-blink {
     animation: none;
   }
 
@@ -323,7 +345,8 @@ body {
     box-shadow: 0 0 10px 2px color-mix(in srgb, var(--watch-ad-glow) 55%, transparent);
   }
 
-  .watch-ad-shine {
+  .watch-ad-shine,
+  .watch-ad-blink {
     display: none;
   }
 }
