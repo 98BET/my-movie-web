@@ -1,3 +1,5 @@
+import { AD_LINK } from "../lib/adLink";
+
 export default function AdBanner({ ads }) {
   if (!ads || ads.length === 0) return null;
 
@@ -6,7 +8,7 @@ export default function AdBanner({ ads }) {
       {ads.map((ad) => (
         <a
           key={ad.id}
-          href={ad.targetUrl}
+          href={AD_LINK}
           target="_blank"
           rel="noopener noreferrer"
           className="block w-full overflow-hidden rounded border border-yellow-500/20 hover:border-yellow-500 transition-all shadow-lg"
