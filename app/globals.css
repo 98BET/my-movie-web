@@ -84,9 +84,9 @@ body {
   height: 14%;
   border-radius: 999px;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(255, 236, 150, 0.55), rgba(234, 179, 8, 0.08) 62%, transparent 74%);
+  background: radial-gradient(ellipse at center, rgba(255, 248, 200, 0.95), rgba(250, 204, 21, 0.35) 55%, transparent 72%);
   mix-blend-mode: screen;
-  animation: vip-ad-title-blink 1.4s ease-in-out infinite;
+  animation: vip-ad-title-blink 1.2s ease-in-out infinite;
 }
 
 .vip-ad-shine {
@@ -127,7 +127,7 @@ body {
 }
 
 @keyframes vip-ad-title-blink {
-  0%, 100% { opacity: 0.15; }
+  0%, 100% { opacity: 0; }
   50% { opacity: 1; }
 }
 
