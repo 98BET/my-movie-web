@@ -70,7 +70,7 @@ export default function SearchBox() {
               onClick={() => setIsOpen(false)}
               className="flex items-center gap-3 p-2.5 hover:bg-[#d4af37]/10 border-b border-[#d4af37]/10 transition-colors"
             >
-              <div className="w-10 h-14 bg-neutral-900 rounded overflow-hidden shrink-0">
+              <div className="w-10 h-14 bg-[#101012] rounded overflow-hidden shrink-0">
                 {movie.posterUrl ? (
                   <img src={movie.posterUrl} alt={movie.title} className="w-full h-full object-cover" />
                 ) : (

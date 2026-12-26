@@ -126,7 +126,7 @@ export default async function MovieWatchPage({ params }: PageProps) {
         <MeechokBanners />
 
         {/* ตัวเล่นวิดีโอ */}
-        <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#d4af37]/20 bg-neutral-900">
+        <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#d4af37]/20 bg-[#101012]">
           <VideoPlayer embedUrl={movie.embedUrl} title={movie.title} />
         </div>
 

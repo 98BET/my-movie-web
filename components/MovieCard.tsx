@@ -30,7 +30,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
       href={`/movie/${movie.slug}`}
       className="theme-movie-card group relative rounded-lg md:rounded-2xl overflow-hidden transition-all duration-300 block"
     >
-      <div className="relative aspect-[2/3] overflow-hidden bg-neutral-950 flex items-center justify-center">
+      <div className="relative aspect-[2/3] overflow-hidden bg-[#101012] flex items-center justify-center">
         {!isInvalidPoster ? (
           <img
             src={movie.posterUrl!}
@@ -41,7 +41,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
           />
         ) : (
           /* การ์ดสำรองกรณีไม่มีรูปภาพหรือรูปเสีย */
-          <div className="w-full h-full flex flex-col items-center justify-center p-1.5 md:p-3 bg-gradient-to-br from-neutral-900 to-neutral-950 text-center">
+          <div className="w-full h-full flex flex-col items-center justify-center p-1.5 md:p-3 bg-gradient-to-br from-[#161619] to-[#101012] text-center">
             <span className="text-lg md:text-3xl mb-1 md:mb-2">🎬</span>
             <span className="text-[10px] md:text-xs text-[#f0d78c] font-bold line-clamp-2">
               {movie.title}

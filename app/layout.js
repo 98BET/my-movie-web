@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
                 height={210}
                 className="h-7 w-auto"
               />
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-[#d7dde6]/55">
                 © {year} 14kmovie — ดูหนังออนไลน์ฟรี
               </p>
             </div>

@@ -67,7 +67,7 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
       <div className="max-w-6xl mx-auto space-y-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#d4af37]/15 pb-6">
           <div>
             <div className="flex items-center gap-3">
               <Link href="/" className="text-gray-400 hover:text-[#f0d78c] text-sm transition-colors">
@@ -180,7 +180,7 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
               
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm text-gray-300">
-                  <thead className="bg-neutral-950 text-gray-400 text-xs uppercase border-b border-neutral-800">
+                  <thead className="bg-black/40 text-[#d7dde6]/70 text-xs uppercase border-b border-[#d4af37]/15">
                     <tr>
                       <th className="p-3">โปสเตอร์</th>
                       <th className="p-3">ชื่อเรื่อง</th>
@@ -190,15 +190,15 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
                       <th className="p-3 text-center">จัดการ</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-800">
+                  <tbody className="divide-y divide-[#d4af37]/10">
                     {movies.map((movie: any) => (
-                      <tr key={movie.id} className="hover:bg-neutral-950/50 transition-colors">
+                      <tr key={movie.id} className="hover:bg-[#d4af37]/5 transition-colors">
                         <td className="p-3">
-                          <img src={movie.posterUrl} alt={movie.title} className="w-10 h-14 object-cover rounded-md border border-neutral-800" />
+                          <img src={movie.posterUrl} alt={movie.title} className="w-10 h-14 object-cover rounded-md border border-[#d4af37]/20" />
                         </td>
                         <td className="p-3 font-bold text-white">{movie.title}</td>
                         <td className="p-3">
-                          <span className="px-2.5 py-1 bg-neutral-800 rounded-md text-xs text-gray-300 border border-neutral-700">
+                          <span className="px-2.5 py-1 bg-black/30 rounded-md text-xs text-[#d7dde6] border border-[#d4af37]/20">
                             {movie.category?.name || "ไม่ระบุ"}
                           </span>
                         </td>
@@ -220,15 +220,15 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
               {/* ปุ่มเปลี่ยนหน้าแอดมิน */}
               <div className="flex justify-center items-center gap-4 pt-4">
                 {page > 1 && (
-                  <a href={`/admin?tab=movies&page=${page - 1}`} className="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-sm font-semibold">
+                  <a href={`/admin?tab=movies&page=${page - 1}`} className="theme-chip px-4 py-2 rounded-xl text-sm font-semibold">
                     ← หน้าก่อนหน้า
                   </a>
                 )}
-                <span className="text-sm text-gray-400">
+                <span className="theme-chip-active px-4 py-2 rounded-xl text-sm font-bold">
                   หน้าที่ {page} จาก {totalPages || 1}
                 </span>
                 {page < totalPages && (
-                  <a href={`/admin?tab=movies&page=${page + 1}`} className="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-sm font-semibold">
+                  <a href={`/admin?tab=movies&page=${page + 1}`} className="theme-chip px-4 py-2 rounded-xl text-sm font-semibold">
                     หน้าถัดไป →
                   </a>
                 )}
@@ -292,7 +292,7 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
               
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm text-gray-300">
-                  <thead className="bg-neutral-950 text-gray-400 text-xs uppercase border-b border-neutral-800">
+                  <thead className="bg-black/40 text-[#d7dde6]/70 text-xs uppercase border-b border-[#d4af37]/15">
                     <tr>
                       <th className="p-3">รูปภาพ</th>
                       <th className="p-3">ชื่อโฆษณา</th>
@@ -302,11 +302,11 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
                       <th className="p-3 text-center">จัดการ</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-800">
+                  <tbody className="divide-y divide-[#d4af37]/10">
                     {ads.map((ad: any) => (
-                      <tr key={ad.id} className="hover:bg-neutral-950/50 transition-colors">
+                      <tr key={ad.id} className="hover:bg-[#d4af37]/5 transition-colors">
                         <td className="p-3">
-                          <img src={ad.imageUrl} alt={ad.title} className="w-16 h-10 object-cover rounded-md border border-neutral-800" />
+                          <img src={ad.imageUrl} alt={ad.title} className="w-16 h-10 object-cover rounded-md border border-[#d4af37]/20" />
                         </td>
                         <td className="p-3 font-bold text-white">{ad.title}</td>
                         <td className="p-3">
@@ -321,7 +321,7 @@ export default async function AdminDashboard({ searchParams }: PageProps) {
                         </td>
                         <td className="p-3 text-center">
                           <form action={toggleAd.bind(null, ad.id, ad.isActive)}>
-                            <button type="submit" className="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-gray-200 rounded-lg text-xs font-bold transition-colors border border-neutral-700 cursor-pointer">
+                            <button type="submit" className="theme-chip px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer">
                               สลับสถานะ
                             </button>
                           </form>

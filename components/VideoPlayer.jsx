@@ -1,14 +1,14 @@
 export default function VideoPlayer({ embedUrl, title }) {
   if (!embedUrl) {
     return (
-      <div className="w-full aspect-video bg-neutral-900/90 rounded-2xl flex items-center justify-center text-gray-500 border border-neutral-800/80 backdrop-blur-sm">
+      <div className="w-full aspect-video bg-[#101012] rounded-2xl flex items-center justify-center text-[#d7dde6]/55 border border-[#d4af37]/20 backdrop-blur-sm">
         ไม่พบไฟล์วิดีโอสำหรับเรื่องนี้
       </div>
     );
   }
 
   return (
-    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl border border-neutral-800/80">
+    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl border border-[#d4af37]/20">
       <iframe
         src={embedUrl}
         title={title || 'Movie Player'}

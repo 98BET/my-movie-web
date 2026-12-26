@@ -75,7 +75,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="lg:hidden bg-neutral-950/95 border-b border-neutral-800 px-4 py-4 backdrop-blur-md space-y-3">
+        <div className="lg:hidden bg-[#070708]/95 border-b border-[#d4af37]/20 px-4 py-4 backdrop-blur-md space-y-3">
           <div className="grid grid-cols-2 gap-2">
             {genres.map((g) => (
               <Link
