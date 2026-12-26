@@ -159,7 +159,7 @@ export default async function MovieWatchPage({ params }: PageProps) {
                 เรื่องที่คุณอาจจะชอบ
               </h2>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-4 md:grid-cols-5 gap-2 md:gap-4">
               {relatedMovies.map((item: Movie) => (
                 <MovieCard key={item.id} movie={item} />
               ))}
