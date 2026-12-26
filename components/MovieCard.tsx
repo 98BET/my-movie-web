@@ -28,9 +28,9 @@ export default function MovieCard({ movie }: MovieCardProps) {
   return (
     <Link
       href={`/movie/${movie.slug}`}
-      className="group relative bg-neutral-900/90 rounded-lg md:rounded-2xl overflow-hidden border border-neutral-800/80 hover:border-yellow-500/50 hover:shadow-[0_4px_25px_rgba(234,179,8,0.15)] transition-all duration-300 block backdrop-blur-sm"
+      className="theme-movie-card group relative rounded-lg md:rounded-2xl overflow-hidden transition-all duration-300 block"
     >
-      <div className="relative aspect-[2/3] overflow-hidden bg-neutral-950 flex items-center justify-center">
+      <div className="relative aspect-[2/3] overflow-hidden bg-[#101012] flex items-center justify-center">
         {!isInvalidPoster ? (
           <img
             src={movie.posterUrl!}
@@ -41,9 +41,9 @@ export default function MovieCard({ movie }: MovieCardProps) {
           />
         ) : (
           /* การ์ดสำรองกรณีไม่มีรูปภาพหรือรูปเสีย */
-          <div className="w-full h-full flex flex-col items-center justify-center p-1.5 md:p-3 bg-gradient-to-br from-neutral-900 to-neutral-950 text-center">
+          <div className="w-full h-full flex flex-col items-center justify-center p-1.5 md:p-3 bg-gradient-to-br from-[#161619] to-[#101012] text-center">
             <span className="text-lg md:text-3xl mb-1 md:mb-2">🎬</span>
-            <span className="text-[10px] md:text-xs text-yellow-400 font-bold line-clamp-2">
+            <span className="text-[10px] md:text-xs text-[#f0d78c] font-bold line-clamp-2">
               {movie.title}
             </span>
           </div>
@@ -51,12 +51,12 @@ export default function MovieCard({ movie }: MovieCardProps) {
       </div>
 
       <div className="p-1.5 md:p-3.5 space-y-1 md:space-y-1.5">
-        <h3 className="text-[10px] md:text-sm font-semibold text-gray-200 truncate group-hover:text-yellow-400 transition-colors">
+        <h3 className="text-[10px] md:text-sm font-semibold text-gray-200 truncate group-hover:text-[#f0d78c] transition-colors">
           {movie.title}
         </h3>
         <div className="flex justify-between items-center gap-1 text-[10px] md:text-xs text-gray-400">
           <span className="font-medium shrink-0">{movie.year || "-"}</span>
-          <span className="hidden md:inline bg-neutral-800/80 px-2 py-0.5 rounded-md text-[10px] text-gray-300 border border-neutral-700/60 truncate">
+          <span className="hidden md:inline bg-black/40 px-2 py-0.5 rounded-md text-[10px] text-[#d7dde6] border border-[#d4af37]/20 truncate">
             {movie.category?.name || "ทั่วไป"}
           </span>
         </div>

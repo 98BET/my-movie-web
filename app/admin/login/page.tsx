@@ -26,9 +26,9 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-950 text-white">
-      <form onSubmit={handleLogin} className="bg-gray-900 p-8 rounded-xl border border-gray-800 w-full max-w-md shadow-xl">
-        <h1 className="text-2xl font-bold mb-6 text-center text-amber-400">🔒 Admin Login</h1>
+    <div className="min-h-screen flex items-center justify-center text-white px-4">
+      <form onSubmit={handleLogin} className="theme-panel p-8 rounded-2xl w-full max-w-md">
+        <h1 className="text-2xl font-bold mb-6 text-center text-[#f0d78c]">🔒 Admin Login</h1>
         
         {error && <div className="mb-4 p-3 bg-red-500/20 border border-red-500 text-red-400 text-sm rounded">{error}</div>}
         
@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-amber-500 text-white"
+            className="theme-input w-full px-4 py-2 rounded-lg text-white"
             placeholder="กรอกรหัสผ่าน..."
             required
           />
@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
 
         <button
           type="submit"
-          className="w-full py-2 bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold rounded-lg transition cursor-pointer"
+          className="theme-gold-btn w-full py-2.5 font-bold rounded-lg transition cursor-pointer"
         >
           เข้าสู่ระบบ
         </button>

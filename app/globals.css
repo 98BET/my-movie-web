@@ -1,14 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0b0d;
-  --foreground: #f3f4f6;
-  --gold-primary: #eab308;
-  --gold-glow: rgba(234, 179, 8, 0.15);
+  --background: #070708;
+  --foreground: #f4f1ea;
+  --gold-primary: #d4af37;
+  --gold-bright: #f0d78c;
+  --gold-deep: #9a7420;
+  --silver: #d7dde6;
+  --panel: #121214;
+  --line: rgba(212, 175, 55, 0.22);
+  --gold-glow: rgba(212, 175, 55, 0.18);
 }
 
 body {
   background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% -10%, rgba(212, 175, 55, 0.16), transparent 62%),
+    radial-gradient(ellipse 40% 30% at 100% 0%, rgba(215, 221, 230, 0.06), transparent 55%);
   color: var(--foreground);
   font-family: var(--font-prompt), system-ui, -apple-system, sans-serif;
   min-height: 100vh;
@@ -23,32 +31,110 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0b0d;
+  background: #070708;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #2a2a2e;
   border-radius: 4px;
   transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #eab308;
+  background: #d4af37;
 }
 
 /* สีเวลาไฮไลต์ข้อความ (Selection) ให้ตัดกับธีมทอง */
 ::selection {
-  background-color: #eab308;
+  background-color: #d4af37;
   color: #000000;
 }
 
 /* คลาสเสริมสำหรับเอฟเฟกต์เรืองแสงทองอ่อนๆ */
 .gold-glow {
-  box-shadow: 0 0 25px rgba(234, 179, 8, 0.2);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.22);
 }
 
 .gold-text-glow {
-  text-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.site-header {
+  background: rgba(7, 7, 8, 0.86);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.site-header-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37 28%, #f4f1ea 50%, #d4af37 72%, transparent);
+  opacity: 0.9;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: rgba(7, 7, 8, 0.92);
+}
+
+.theme-gold-btn {
+  background: linear-gradient(180deg, #f0d78c 0%, #d4af37 48%, #a67c1f 100%);
+  color: #1a1408;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.theme-gold-btn:hover {
+  filter: brightness(1.06);
+}
+
+.theme-chip {
+  background: rgba(18, 18, 20, 0.92);
+  color: #d7dde6;
+  border: 1px solid rgba(215, 221, 230, 0.12);
+}
+
+.theme-chip:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #f0d78c;
+}
+
+.theme-chip-active {
+  background: linear-gradient(180deg, #f0d78c 0%, #d4af37 100%);
+  color: #1a1408;
+  border-color: #d4af37;
+  box-shadow: 0 8px 18px rgba(212, 175, 55, 0.22);
+}
+
+.theme-section {
+  border-left: 3px solid #d4af37;
+  padding-left: 0.75rem;
+}
+
+.theme-input {
+  background: rgba(12, 12, 14, 0.92);
+  border: 1px solid rgba(215, 221, 230, 0.12);
+  color: #f4f1ea;
+}
+
+.theme-input:focus {
+  outline: none;
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+}
+
+.theme-panel {
+  background: linear-gradient(180deg, rgba(22, 22, 25, 0.96), rgba(12, 12, 14, 0.96));
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.theme-movie-card {
+  background: #101012;
+  border: 1px solid rgba(215, 221, 230, 0.08);
+}
+
+.theme-movie-card:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(212, 175, 55, 0.12);
 }
 
 .vip-ad {
