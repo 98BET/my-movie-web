@@ -56,7 +56,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
         </h3>
         <div className="flex justify-between items-center gap-1 text-[10px] md:text-xs text-gray-400">
           <span className="font-medium shrink-0">{movie.year || "-"}</span>
-          <span className="bg-neutral-800/80 px-1 md:px-2 py-0.5 rounded-md text-[9px] md:text-[10px] text-gray-300 border border-neutral-700/60 truncate">
+          <span className="hidden md:inline bg-neutral-800/80 px-2 py-0.5 rounded-md text-[10px] text-gray-300 border border-neutral-700/60 truncate">
             {movie.category?.name || "ทั่วไป"}
           </span>
         </div>
