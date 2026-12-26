@@ -47,10 +47,14 @@ export default function RootLayout({ children }) {
               href="/"
               className="group flex items-center gap-3 shrink-0"
             >
-              <div className="relative bg-gradient-to-br from-yellow-400 to-yellow-600 text-black font-black px-3 py-1.5 rounded-lg text-xl tracking-tighter shadow-[0_0_18px_rgba(234,179,8,0.45)] transition-transform duration-200 group-hover:scale-105">
-                14k <span className="text-black/80">movie</span>
-              </div>
-              <span className="text-xs text-yellow-500/80 hidden sm:flex flex-col leading-tight font-medium">
+              <img
+                src="/logo-14kmovie.png"
+                alt="14kmovie"
+                width={943}
+                height={210}
+                className="h-8 sm:h-10 w-auto transition-transform duration-200 group-hover:scale-105"
+              />
+              <span className="text-xs text-yellow-500/80 hidden lg:flex flex-col leading-tight font-medium">
                 <span>ดูหนังออนไลน์ฟรี</span>
                 <span className="text-gray-500">24 ชั่วโมง • ภาพชัด HD</span>
               </span>
@@ -70,9 +74,13 @@ export default function RootLayout({ children }) {
         <footer className="mt-12 border-t border-yellow-500/10 bg-black/60">
           <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-black font-black px-2 py-1 rounded text-sm tracking-tighter">
-                14k <span className="text-black/80">movie</span>
-              </div>
+              <img
+                src="/logo-14kmovie.png"
+                alt="14kmovie"
+                width={943}
+                height={210}
+                className="h-7 w-auto"
+              />
               <p className="text-xs text-gray-500">
                 © {year} 14kmovie — ดูหนังออนไลน์ฟรี
               </p>

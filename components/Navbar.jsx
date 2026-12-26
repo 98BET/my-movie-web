@@ -22,9 +22,13 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Logo 14kmovie */}
         <Link href="/" className="group flex items-center gap-3 shrink-0">
-          <div className="relative bg-gradient-to-br from-yellow-400 to-yellow-600 text-black font-black px-3 py-1.5 rounded-xl text-xl tracking-tighter shadow-[0_0_18px_rgba(234,179,8,0.35)] transition-transform duration-200 group-hover:scale-105">
-            14k <span className="text-black/80">movie</span>
-          </div>
+          <img
+            src="/logo-14kmovie.png"
+            alt="14kmovie"
+            width={943}
+            height={210}
+            className="h-8 sm:h-10 w-auto transition-transform duration-200 group-hover:scale-105"
+          />
         </Link>
 
         {/* Categories Menu (Desktop) */}
