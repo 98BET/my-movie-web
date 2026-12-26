@@ -11,7 +11,7 @@ export default function AdBanner({ ads }) {
           href={AD_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="block w-full overflow-hidden rounded border border-yellow-500/20 hover:border-yellow-500 transition-all shadow-lg"
+          className="block w-full overflow-hidden rounded border border-[#d4af37]/20 hover:border-[#d4af37] transition-all shadow-lg"
         >
           <img
             src={ad.imageUrl}

@@ -25,11 +25,11 @@ export default function SearchBar() {
         placeholder="ค้นหาชื่อภาพยนตร์..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="w-full bg-neutral-900/90 border border-neutral-800 rounded-xl py-2 pl-4 pr-10 text-xs md:text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-yellow-500/80 focus:ring-2 focus:ring-yellow-500/20 transition-all shadow-inner"
+        className="theme-input w-full rounded-xl py-2 pl-4 pr-10 text-xs md:text-sm text-gray-200 placeholder-gray-500 transition-all"
       />
       <button
         type="submit"
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-yellow-400 text-sm transition-colors"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#f0d78c] text-sm transition-colors"
       >
         🔍
       </button>

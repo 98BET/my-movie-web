@@ -22,17 +22,17 @@ export default function ContactPage() {
               href="https://t.me/contact14k"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-[#d7dde6]/10 hover:border-[#d4af37]/55 transition-colors"
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 p-3 rounded-xl bg-black/30 border border-[#d7dde6]/10 hover:border-[#d4af37]/55 transition-colors"
             >
               <span className="text-gray-400">Telegram / Direct:</span>
-              <span className="font-semibold text-[#f0d78c]">@contact14k</span>
+              <span className="font-semibold text-[#f0d78c] break-all">@contact14k</span>
             </a>
             <a
               href="mailto:hydraxyedyub@gmail.com"
-              className="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-[#d7dde6]/10 hover:border-[#d4af37]/55 transition-colors"
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 p-3 rounded-xl bg-black/30 border border-[#d7dde6]/10 hover:border-[#d4af37]/55 transition-colors"
             >
               <span className="text-gray-400">Email สนับสนุน:</span>
-              <span className="font-semibold text-[#f0d78c]">hydraxyedyub@gmail.com</span>
+              <span className="font-semibold text-[#f0d78c] break-all">hydraxyedyub@gmail.com</span>
             </a>
           </div>
         </div>

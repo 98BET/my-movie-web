@@ -18,7 +18,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0b0b0d]/90 backdrop-blur-md border-b border-yellow-500/10 shadow-lg">
+    <header className="site-header sticky top-0 z-50 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Logo 14kmovie */}
         <Link href="/" className="group flex items-center gap-3 shrink-0">
@@ -37,7 +37,7 @@ export default function Navbar() {
             <Link
               key={g.slug}
               href={`/genre/${g.slug}`}
-              className="hover:text-yellow-400 transition-colors"
+              className="hover:text-[#f0d78c] transition-colors"
             >
               {g.name}
             </Link>
@@ -52,14 +52,14 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex px-3 py-2 bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 font-bold text-xs rounded-xl hover:bg-yellow-500 hover:text-black transition-all shadow-md shrink-0"
+            className="theme-gold-btn hidden sm:inline-flex px-3 py-2 font-bold text-xs rounded-xl transition-all shrink-0"
           >
             ADS ติดต่อโฆษณา
           </Link>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-gray-300 hover:text-yellow-400 focus:outline-none"
+            className="lg:hidden p-2 text-gray-300 hover:text-[#f0d78c] focus:outline-none"
             aria-label="Toggle Menu"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -82,7 +82,7 @@ export default function Navbar() {
                 key={g.slug}
                 href={`/genre/${g.slug}`}
                 onClick={() => setIsOpen(false)}
-                className="px-3 py-2.5 rounded-xl text-xs text-gray-300 hover:bg-neutral-900 hover:text-yellow-400 transition-colors bg-neutral-900/50 border border-neutral-800/60"
+                className="theme-chip px-3 py-2.5 rounded-xl text-xs transition-colors"
               >
                 {g.name}
               </Link>
@@ -90,7 +90,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className="px-3 py-2.5 rounded-xl text-xs text-yellow-400 font-bold hover:bg-neutral-900 transition-colors col-span-2 text-center bg-yellow-500/10 border border-yellow-500/30 shadow-md"
+              className="theme-gold-btn px-3 py-2.5 rounded-xl text-xs font-bold transition-colors col-span-2 text-center"
             >
               ติดต่อโฆษณา (ADS)
             </Link>

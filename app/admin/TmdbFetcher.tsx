@@ -32,22 +32,22 @@ export default function TmdbFetcher({ fetchAction }: TmdbFetcherProps) {
   };
 
   return (
-    <div className="md:col-span-2 bg-neutral-950 p-4 rounded-xl border border-neutral-800 flex flex-col sm:flex-row items-center gap-3">
+    <div className="md:col-span-2 bg-black/30 p-4 rounded-xl border border-[#d4af37]/15 flex flex-col sm:flex-row items-center gap-3">
       <div className="w-full">
-        <label className="block text-xs font-semibold text-yellow-400 mb-1">ดึงข้อมูลอัตโนมัติจาก TMDB ID</label>
+        <label className="block text-xs font-semibold text-[#f0d78c] mb-1">ดึงข้อมูลอัตโนมัติจาก TMDB ID</label>
         <input 
           type="text" 
           value={tmdbId}
           onChange={(e) => setTmdbId(e.target.value)}
           placeholder="เช่น 550 (Fight Club)" 
-          className="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-sm text-white focus:outline-none focus:border-yellow-500"
+          className="theme-input w-full px-3 py-2 rounded-lg text-sm text-white"
         />
       </div>
       <button
         type="button"
         onClick={handleFetch}
         disabled={loading}
-        className="w-full sm:w-auto mt-5 px-5 py-2 bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-sm rounded-lg transition-colors whitespace-nowrap shadow-md cursor-pointer disabled:opacity-50"
+        className="theme-gold-btn w-full sm:w-auto mt-5 px-5 py-2 font-bold text-sm rounded-lg transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
       >
         {loading ? "กำลังดึง..." : "⚡ ดึงข้อมูล TMDB"}
       </button>

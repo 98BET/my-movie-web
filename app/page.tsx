@@ -151,8 +151,8 @@ export default async function Home({ searchParams }: PageProps) {
         {!query && !selectedCategory && popularMovies.length > 0 && (
           <section className="space-y-4">
             <div className="theme-section flex items-center justify-between">
-              <h2 className="text-xl md:text-2xl font-bold text-white tracking-wide">
-                🔥 ภาพยนตร์ยอดนิยม (Viewed Most)
+              <h2 className="text-lg md:text-2xl font-bold text-white tracking-wide">
+                🔥 ภาพยนตร์ยอดนิยม
               </h2>
             </div>
             <div className="grid grid-cols-4 md:grid-cols-5 gap-2 md:gap-6">

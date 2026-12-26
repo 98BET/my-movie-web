@@ -15,8 +15,8 @@ export default function Sidebar() {
 
   return (
     <aside className="w-full lg:w-80 space-y-6">
-      <div className="bg-neutral-900/90 rounded-2xl p-5 border border-neutral-800/80 shadow-xl backdrop-blur-sm">
-        <h2 className="text-xs font-bold text-yellow-400 border-b border-yellow-500/25 pb-2.5 mb-3.5 uppercase tracking-wider">
+      <div className="theme-panel rounded-2xl p-5">
+        <h2 className="text-xs font-bold text-[#f0d78c] border-b border-[#d4af37]/25 pb-2.5 mb-3.5 uppercase tracking-wider">
           หมวดหมู่ภาพยนตร์
         </h2>
         <ul className="space-y-1 text-xs text-gray-300">
@@ -24,7 +24,7 @@ export default function Sidebar() {
             <li key={cat.slug}>
               <Link
                 href={`/genre/${cat.slug}`}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-neutral-800/60 hover:text-yellow-400 transition-all duration-200"
+                className="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-[#d4af37]/10 hover:text-[#f0d78c] transition-all duration-200"
               >
                 <span>{cat.name}</span>
                 <span className="text-gray-500 text-[11px] font-medium">({cat.count})</span>
