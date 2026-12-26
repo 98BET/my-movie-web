@@ -89,10 +89,11 @@ export default async function Home({ searchParams }: PageProps) {
             <img 
               src={heroMovie.bannerUrl || heroMovie.posterUrl || 'https://via.placeholder.com/1280x720'} 
               alt={heroMovie.title}
-              className="w-full h-full object-cover opacity-35 blur-[0.5px] scale-105 transition-transform duration-1000"
+              className="w-full h-full object-cover opacity-50 blur-[0.5px] scale-105 transition-transform duration-1000"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#070708] via-[#070708]/70 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070708]/90 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070708]/80 via-[#070708]/25 to-transparent" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_38%,rgba(212,175,55,0.16),transparent_52%)]" />
           </div>
           
           <div className="absolute bottom-0 left-0 w-full p-6 md:p-12">
