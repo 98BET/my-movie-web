@@ -57,12 +57,12 @@ export default function SearchBox() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="ค้นหาชื่อภาพยนตร์..."
-          className="w-full bg-neutral-900/90 border border-neutral-800 rounded-xl py-2 px-4 text-xs md:text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-yellow-500/80 focus:ring-2 focus:ring-yellow-500/20 transition-all shadow-inner"
+          className="theme-input w-full rounded-xl py-2 px-4 text-xs md:text-sm text-gray-200 placeholder-gray-500 transition-all"
         />
       </form>
 
       {isOpen && results.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-neutral-950 border border-neutral-800 rounded-xl shadow-2xl overflow-hidden z-50 backdrop-blur-md">
+        <div className="theme-panel absolute top-full left-0 right-0 mt-2 rounded-xl overflow-hidden z-50 backdrop-blur-md">
           {results.map((movie) => (
             <Link
               key={movie.slug}
@@ -78,7 +78,7 @@ export default function SearchBox() {
                 )}
               </div>
               <div className="overflow-hidden">
-                <p className="text-xs font-semibold text-gray-200 truncate hover:text-yellow-400">{movie.title}</p>
+                <p className="text-xs font-semibold text-gray-200 truncate hover:text-[#f0d78c]">{movie.title}</p>
                 <p className="text-[10px] text-gray-500">{movie.year || "-"}</p>
               </div>
             </Link>

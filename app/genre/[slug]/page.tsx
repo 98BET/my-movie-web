@@ -51,7 +51,7 @@ export default async function GenrePage({ params, searchParams }: PageProps) {
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-8 min-h-screen text-gray-100 space-y-8">
-      <div className="flex flex-col gap-2 border-l-4 border-yellow-500 pl-3">
+      <div className="theme-section flex flex-col gap-2">
         <h1 className="text-2xl md:text-3xl font-extrabold text-white">
           หมวดหมู่: {category.name}
         </h1>
@@ -61,7 +61,7 @@ export default async function GenrePage({ params, searchParams }: PageProps) {
       </div>
 
       {movies.length === 0 ? (
-        <div className="text-center py-20 bg-neutral-900/40 rounded-2xl border border-neutral-800/80 text-gray-400 backdrop-blur-sm">
+        <div className="theme-panel text-center py-20 rounded-2xl text-gray-400">
           ยังไม่มีภาพยนตร์ในหมวดหมู่นี้
         </div>
       ) : (
@@ -77,18 +77,18 @@ export default async function GenrePage({ params, searchParams }: PageProps) {
           {page > 1 && (
             <Link
               href={`/genre/${slug}?page=${page - 1}`}
-              className="px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl hover:border-yellow-500/50 hover:text-yellow-400 text-sm font-medium transition-all"
+              className="theme-chip px-4 py-2 rounded-xl text-sm font-medium transition-all"
             >
               ก่อนหน้า
             </Link>
           )}
-          <span className="px-4 py-2 bg-yellow-500 text-black rounded-xl text-sm font-bold shadow-lg shadow-yellow-500/10">
+          <span className="theme-chip-active px-4 py-2 rounded-xl text-sm font-bold">
             หน้า {page} จาก {totalPages}
           </span>
           {page < totalPages && (
             <Link
               href={`/genre/${slug}?page=${page + 1}`}
-              className="px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl hover:border-yellow-500/50 hover:text-yellow-400 text-sm font-medium transition-all"
+              className="theme-chip px-4 py-2 rounded-xl text-sm font-medium transition-all"
             >
               ถัดไป
             </Link>

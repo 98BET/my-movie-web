@@ -81,23 +81,23 @@ export default async function Home({ searchParams }: PageProps) {
   const totalPages = Math.ceil(totalMovies / pageSize);
 
   return (
-    <div className="pb-16 bg-[#0b0b0d] min-h-screen text-gray-100">
+    <div className="pb-16 min-h-screen text-gray-100">
       {/* ส่วน Hero Banner (แสดงเฉพาะหน้าแรกสุด) */}
       {heroMovie && (
-        <div className="relative w-full h-[50vh] md:h-[65vh] max-h-[650px] bg-[#0b0b0d] border-b border-yellow-500/10 overflow-hidden">
+        <div className="relative w-full h-[50vh] md:h-[65vh] max-h-[650px] bg-[#070708] border-b border-[#d4af37]/15 overflow-hidden">
           <div className="absolute inset-0">
             <img 
               src={heroMovie.bannerUrl || heroMovie.posterUrl || 'https://via.placeholder.com/1280x720'} 
               alt={heroMovie.title}
               className="w-full h-full object-cover opacity-35 blur-[0.5px] scale-105 transition-transform duration-1000"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0d] via-[#0b0b0d]/70 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0d]/90 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070708] via-[#070708]/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070708]/90 via-transparent to-transparent" />
           </div>
           
           <div className="absolute bottom-0 left-0 w-full p-6 md:p-12">
             <div className="max-w-6xl mx-auto flex flex-col items-start gap-3 md:gap-4">
-              <span className="bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase backdrop-blur-md">
+              <span className="bg-[#d4af37]/10 text-[#f0d78c] border border-[#d4af37]/35 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase backdrop-blur-md">
                 ★ แนะนำล่าสุด
               </span>
               <h1 className="text-2xl md:text-5xl font-extrabold text-white drop-shadow-lg line-clamp-1">
@@ -108,7 +108,7 @@ export default async function Home({ searchParams }: PageProps) {
               </p>
               <Link 
                 href={`/movie/${heroMovie.slug}`}
-                className="mt-2 inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black px-7 py-3 rounded-xl font-bold text-sm transition-all shadow-[0_0_25px_rgba(234,179,8,0.35)] hover:scale-105 active:scale-95"
+                className="theme-gold-btn mt-2 inline-flex items-center gap-2 px-7 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
               >
                 ▶ รับชมภาพยนตร์
               </Link>
@@ -126,8 +126,8 @@ export default async function Home({ searchParams }: PageProps) {
             href="/"
             className={`px-4 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap transition-all border ${
               !selectedCategory 
-                ? "bg-yellow-500 text-black border-yellow-500 shadow-lg shadow-yellow-500/20 font-bold" 
-                : "bg-neutral-900 text-gray-300 border-neutral-800 hover:border-neutral-700 hover:text-white"
+                ? "theme-chip-active font-bold" 
+                : "theme-chip"
             }`}
           >
             🔥 ทั้งหมด
@@ -138,8 +138,8 @@ export default async function Home({ searchParams }: PageProps) {
               href={`/?category=${cat.id}`}
               className={`px-4 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap transition-all border ${
                 selectedCategory === cat.id 
-                  ? "bg-yellow-500 text-black border-yellow-500 shadow-lg shadow-yellow-500/20 font-bold" 
-                  : "bg-neutral-900 text-gray-300 border-neutral-800 hover:border-neutral-700 hover:text-white"
+                  ? "theme-chip-active font-bold" 
+                  : "theme-chip"
               }`}
             >
               {cat.name}
@@ -150,7 +150,7 @@ export default async function Home({ searchParams }: PageProps) {
         {/* โซนภาพยนตร์ยอดนิยม (แสดงเฉพาะหน้าแรกเมื่อไม่ได่ค้นหาหรือเลือกหมวดหมู่) */}
         {!query && !selectedCategory && popularMovies.length > 0 && (
           <section className="space-y-4">
-            <div className="flex items-center justify-between border-l-4 border-yellow-500 pl-3">
+            <div className="theme-section flex items-center justify-between">
               <h2 className="text-xl md:text-2xl font-bold text-white tracking-wide">
                 🔥 ภาพยนตร์ยอดนิยม (Viewed Most)
               </h2>
@@ -165,7 +165,7 @@ export default async function Home({ searchParams }: PageProps) {
 
         {/* โซนรายการหนังทั้งหมด / ผลการค้นหาและกรองหมวดหมู่ */}
         <div className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-yellow-500 pl-3">
+          <div className="theme-section flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl md:text-2xl font-bold text-white tracking-wide">
                 {query ? `ผลการค้นหา: "${query}"` : selectedCategory ? "ภาพยนตร์ตามหมวดหมู่" : "ภาพยนตร์มาใหม่"}
@@ -184,14 +184,14 @@ export default async function Home({ searchParams }: PageProps) {
                   name="q"
                   defaultValue={query}
                   placeholder="ค้นหาชื่อภาพยนตร์..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-sm focus:outline-none focus:border-yellow-500/80 focus:ring-2 focus:ring-yellow-500/20 text-white placeholder-gray-500 transition-all shadow-inner"
+                  className="theme-input w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-gray-500 transition-all"
                 />
               </div>
             </form>
           </div>
 
           {movies.length === 0 ? (
-            <div className="text-center py-20 bg-neutral-900/40 rounded-2xl border border-neutral-800/80 text-gray-400 backdrop-blur-sm">
+            <div className="theme-panel text-center py-20 rounded-2xl text-gray-400">
               ไม่พบข้อมูลภาพยนตร์ในหมวดหมู่นี้
             </div>
           ) : (
@@ -208,18 +208,18 @@ export default async function Home({ searchParams }: PageProps) {
               {page > 1 && (
                 <a
                   href={`/?${selectedCategory ? `category=${selectedCategory}&` : ''}q=${encodeURIComponent(query)}&page=${page - 1}`}
-                  className="px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl hover:border-yellow-500/50 hover:text-yellow-400 text-sm font-medium transition-all"
+                  className="theme-chip px-4 py-2 rounded-xl text-sm font-medium transition-all"
                 >
                   ก่อนหน้า
                 </a>
               )}
-              <span className="px-4 py-2 bg-yellow-500 text-black rounded-xl text-sm font-bold shadow-lg shadow-yellow-500/10">
+              <span className="theme-chip-active px-4 py-2 rounded-xl text-sm font-bold">
                 หน้า {page} จาก {totalPages}
               </span>
               {page < totalPages && (
                 <a
                   href={`/?${selectedCategory ? `category=${selectedCategory}&` : ''}q=${encodeURIComponent(query)}&page=${page + 1}`}
-                  className="px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl hover:border-yellow-500/50 hover:text-yellow-400 text-sm font-medium transition-all"
+                  className="theme-chip px-4 py-2 rounded-xl text-sm font-medium transition-all"
                 >
                   ถัดไป
                 </a>

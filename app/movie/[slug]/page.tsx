@@ -112,12 +112,12 @@ export default async function MovieWatchPage({ params }: PageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-[#0b0b0d] text-gray-100 p-4 md:p-8">
+    <main className="min-h-screen text-gray-100 p-4 md:p-8">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* ปุ่มย้อนกลับ */}
         <Link
           href="/"
-          className="inline-flex items-center text-sm font-medium text-gray-400 hover:text-yellow-400 transition-colors"
+          className="inline-flex items-center text-sm font-medium text-gray-400 hover:text-[#f0d78c] transition-colors"
         >
           ← กลับหน้าหลัก
         </Link>
@@ -126,21 +126,21 @@ export default async function MovieWatchPage({ params }: PageProps) {
         <MeechokBanners />
 
         {/* ตัวเล่นวิดีโอ */}
-        <div className="rounded-2xl overflow-hidden shadow-2xl border border-neutral-800/80 bg-neutral-900">
+        <div className="rounded-2xl overflow-hidden shadow-2xl border border-[#d4af37]/20 bg-neutral-900">
           <VideoPlayer embedUrl={movie.embedUrl} title={movie.title} />
         </div>
 
         {/* รายละเอียดหนัง */}
-        <div className="bg-neutral-900/90 p-6 md:p-8 rounded-2xl border border-neutral-800/80 space-y-4 shadow-xl backdrop-blur-sm">
+        <div className="theme-panel p-6 md:p-8 rounded-2xl space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-wide">{movie.title}</h1>
             {movie.year && (
-              <span className="px-3 py-1 rounded-lg text-xs font-bold bg-yellow-500/10 text-yellow-400 border border-yellow-500/25">
+              <span className="px-3 py-1 rounded-lg text-xs font-bold bg-[#d4af37]/10 text-[#f0d78c] border border-[#d4af37]/30">
                 {movie.year}
               </span>
             )}
             {movie.category?.name && (
-              <span className="px-3 py-1 rounded-lg text-xs font-bold bg-neutral-800 text-gray-300 border border-neutral-700">
+              <span className="px-3 py-1 rounded-lg text-xs font-bold bg-black/30 text-[#d7dde6] border border-[#d7dde6]/15">
                 {movie.category.name}
               </span>
             )}
@@ -153,8 +153,8 @@ export default async function MovieWatchPage({ params }: PageProps) {
 
         {/* หนังที่เกี่ยวข้อง */}
         {relatedMovies.length > 0 && (
-          <section className="space-y-4 pt-6 border-t border-neutral-800/80">
-            <div className="border-l-4 border-yellow-500 pl-3">
+          <section className="space-y-4 pt-6 border-t border-[#d4af37]/15">
+            <div className="theme-section">
               <h2 className="text-lg md:text-xl font-bold text-white tracking-wide">
                 เรื่องที่คุณอาจจะชอบ
               </h2>
